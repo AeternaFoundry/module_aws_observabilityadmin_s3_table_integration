@@ -12,5 +12,13 @@ resource "aws_observabilityadmin_s3_table_integration" "observabilityadmin_s3_ta
       sse_algorithm = encryption.value.sse_algorithm
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

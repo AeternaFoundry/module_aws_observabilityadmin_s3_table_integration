@@ -9,6 +9,9 @@ Optional:
     - encryption (block):
         - kms_key_arn (optional)
         - sse_algorithm (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -19,6 +22,10 @@ EOT
       kms_key_arn   = optional(string)
       sse_algorithm = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
